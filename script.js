@@ -1,89 +1,47 @@
-body{
+let coins = 0;
 
-margin:0;
-background:#0f172a;
-color:white;
-font-family:Arial;
-text-align:center;
+let energy = 100;
 
-}
+let coinText = document.getElementById("coins");
 
-.top{
+let energyText = document.getElementById("energyText");
 
-padding:20px;
+let energyFill = document.getElementById("energyFill");
 
-}
+let tap = document.getElementById("tapButton");
 
-.coins{
 
-font-size:28px;
-margin:20px;
+tap.onclick=function(){
+
+if(energy<=0){
+
+return;
 
 }
 
-.energy-box{
+coins++;
 
-width:90%;
-height:18px;
+energy--;
 
-background:#222;
+coinText.innerHTML=coins;
 
-border-radius:20px;
+energyText.innerHTML="⚡ Energy : "+energy+" / 100";
 
-margin:auto;
+energyFill.style.width=energy+"%";
 
-overflow:hidden;
+};
 
-}
 
-.energy-fill{
+setInterval(function(){
 
-height:100%;
+if(energy<100){
 
-width:100%;
+energy++;
 
-background:lime;
+energyText.innerHTML="⚡ Energy : "+energy+" / 100";
 
-transition:0.3s;
+energyFill.style.width=energy+"%";
 
 }
 
-.center{
-
-margin-top:60px;
-
-}
-
-#tapButton{
-
-width:220px;
-
-height:220px;
-
-margin:auto;
-
-background:#2563eb;
-
-border-radius:50%;
-
-display:flex;
-
-justify-content:center;
-
-align-items:center;
-
-font-size:90px;
-
-box-shadow:0 0 30px cyan;
-
-transition:0.1s;
-
-cursor:pointer;
-
-}
-
-#tapButton:active{
-
-transform:scale(0.92);
-
-}
+},1000);
